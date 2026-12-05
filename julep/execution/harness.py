@@ -679,7 +679,7 @@ class _TemporalEnv:
     # --- identity / pures --- #
     def next_cid(self, node_id: str) -> str:
         self._cid += 1
-        return f"{node_id}@{self._cid}"
+        return f"{self._session}/{node_id}@{self._cid}"
 
     def redact_failure(self, value: str) -> str:
         """Scrub deterministic run-secret echoes before projection emission."""
