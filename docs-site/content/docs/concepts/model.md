@@ -69,7 +69,7 @@ The frozen IR is not just a Python implementation detail. The golden corpus
 pins the language-neutral wire contract: input flow, frozen IR JSON, manifest,
 validation diagnostics, and surface/closed shapes. See
 [SPEC §13](/docs/internals/specification#13-golden-corpus-cross-language-contract) and
-[`tests/golden/`](https://github.com/julep-ai/julep-v2/blob/main/tests/golden/).
+[`tests/golden/`](https://github.com/julep-ai/julep/blob/main/tests/golden/).
 
 ## The shape lattice
 

@@ -329,7 +329,7 @@ handle = await agent.open(
 
 `CMASessionHandle` is `SessionHandle`-compatible, but it creates one hosted CMA session per inbound turn and does not thread the framework carrier between turns. If the hosted model needs prior context, resend the running transcript in each message.
 
-> **Statefulness across backends.** Local and Temporal thread the carrier natively; CMA does not (it opens a fresh hosted session per turn), so a CMA driver that needs memory resends the running transcript. See [`examples/session_demo.py`](https://github.com/julep-ai/julep-v2/blob/main/examples/session_demo.py) for the same stateful conversation on all three backends.
+> **Statefulness across backends.** Local and Temporal thread the carrier natively; CMA does not (it opens a fresh hosted session per turn), so a CMA driver that needs memory resends the running transcript. See [`examples/session_demo.py`](https://github.com/julep-ai/julep/blob/main/examples/session_demo.py) for the same stateful conversation on all three backends.
 
 ## From the CLI
 
@@ -358,7 +358,7 @@ It returns the final carrier and all emissions from the session `out_channel`; i
 
 ## Worked example
 
-[`examples/session_demo.py`](https://github.com/julep-ai/julep-v2/blob/main/examples/session_demo.py) drives a real `anthropic:claude-haiku-4-5` stateful conversation (plant a codeword on turn 1, recall it on turn 2 via the threaded carrier) on all three backends:
+[`examples/session_demo.py`](https://github.com/julep-ai/julep/blob/main/examples/session_demo.py) drives a real `anthropic:claude-haiku-4-5` stateful conversation (plant a codeword on turn 1, recall it on turn 2 via the threaded carrier) on all three backends:
 
 ```bash
 set -a; source .env; set +a            # ANTHROPIC_API_KEY (keys are not shell-exported)

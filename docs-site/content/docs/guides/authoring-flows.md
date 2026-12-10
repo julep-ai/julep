@@ -340,7 +340,7 @@ published artifact remain byte-identical to a pre-deps-as-data deployment.
 ### Dependency tiers
 
 The supported WASI-wheel set is exactly `pydantic-core` and `regex`
-([`julep/execution/env_builder.py::SUPPORTED_WASI_WHEELS`](https://github.com/julep-ai/julep-v2/blob/main/julep/execution/env_builder.py)). If every
+([`julep/execution/env_builder.py::SUPPORTED_WASI_WHEELS`](https://github.com/julep-ai/julep/blob/main/julep/execution/env_builder.py)). If every
 declared dependency is in that set, the pure resolves to the wasm tier: publish
 builds a pre-initialized wasm environment component, content-addresses it as
 `envComponent`, records the corresponding `envHash`, and the worker resolves
