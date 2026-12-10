@@ -19,7 +19,7 @@ export default function HomePage() {
         </Link>
         <a
           className="font-medium underline"
-          href="https://github.com/julep-ai/julep-v2"
+          href="https://github.com/julep-ai/julep"
           rel="noreferrer noopener"
           target="_blank"
         >

@@ -12,7 +12,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 
   const MDX = page.data.body;
   // Override the repo/branch with NEXT_PUBLIC_GITHUB_REPO / NEXT_PUBLIC_GITHUB_BRANCH if needed.
-  const githubRepo = process.env.NEXT_PUBLIC_GITHUB_REPO ?? 'https://github.com/julep-ai/julep-v2';
+  const githubRepo = process.env.NEXT_PUBLIC_GITHUB_REPO ?? 'https://github.com/julep-ai/julep';
   const githubBranch = process.env.NEXT_PUBLIC_GITHUB_BRANCH ?? 'main';
   const githubUrl = `${githubRepo.replace(/\/+$/, '')}/blob/${githubBranch}/docs-site/content/docs/${page.path}`;
 

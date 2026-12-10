@@ -142,7 +142,7 @@ A tool declared `effect="dangerous"` (or approval-required) **must sit behind**
 `human_gate(...)`. Strict deploy refuses any ungated path to it — that's by
 design, not a bug. Put the gate immediately before the effect:
 `draft -> human_gate -> send`. See
-[`examples/email_approval.py`](https://github.com/julep-ai/julep-v2/blob/main/examples/email_approval.py).
+[`examples/email_approval.py`](https://github.com/julep-ai/julep/blob/main/examples/email_approval.py).
 
 A gate in a sibling `par` branch or child `sub(...)` does not dominate the
 parent path. Do not put dangerous or approval-required tools directly in
@@ -238,7 +238,7 @@ Healthy: no output-name collision, no reserved-name error, and no
 ## Verify gates
 
 Run the same checks CI runs before pushing
-([CONTRIBUTING](https://github.com/julep-ai/julep-v2/blob/main/CONTRIBUTING.md#running-the-checks)):
+([CONTRIBUTING](https://github.com/julep-ai/julep/blob/main/CONTRIBUTING.md#running-the-checks)):
 
 ```bash
 ruff check julep
@@ -265,7 +265,7 @@ python -m tests.golden.regenerate --update
 
 If a pin moved and you didn't mean to change the wire format, **stop and
 investigate** — something in the compile path shifted.
-[Golden corpus rules →](https://github.com/julep-ai/julep-v2/blob/main/CONTRIBUTING.md#the-golden-corpus-is-a-contract)
+[Golden corpus rules →](https://github.com/julep-ai/julep/blob/main/CONTRIBUTING.md#the-golden-corpus-is-a-contract)
 
 ---
 

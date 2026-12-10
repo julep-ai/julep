@@ -195,6 +195,6 @@ Every flow has an inferred shape on the lattice `Pipeline < Dataflow < Branching
 - [Capabilities and safety](/docs/guides/capabilities-and-safety) — grants, approval gates, and race admission in detail.
 - [Using the CLI](/docs/guides/using-the-cli) — `julep run`, `julep lint`, `julep deploy`, and the cross-agent graph.
 - [Deploy to Temporal](/docs/deploy/temporal) — durable execution and worker setup.
-- Larger examples: [`examples/episode_summary_flow.py`](https://github.com/julep-ai/julep-v2/blob/main/examples/episode_summary_flow.py) and [`examples/cluster_labeling_flow.py`](https://github.com/julep-ai/julep-v2/blob/main/examples/cluster_labeling_flow.py).
+- Larger examples: [`examples/episode_summary_flow.py`](https://github.com/julep-ai/julep/blob/main/examples/episode_summary_flow.py) and [`examples/cluster_labeling_flow.py`](https://github.com/julep-ai/julep/blob/main/examples/cluster_labeling_flow.py).
 
 <!-- ported-by julep-docs-site: start/first-flow -->

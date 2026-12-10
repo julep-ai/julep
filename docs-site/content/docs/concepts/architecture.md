@@ -77,7 +77,7 @@ for `app`-style agent execution and sessions.
 #### Public API Boundary
 
 The package API is defined in
-[`julep/__init__.py`](https://github.com/julep-ai/julep-v2/blob/main/julep/__init__.py).
+[`julep/__init__.py`](https://github.com/julep-ai/julep/blob/main/julep/__init__.py).
 `_BASE_EXPORTS` are always exported. `_TEMPORAL_EXPORTS` are added to `__all__`
 only when `HAVE_TEMPORAL` is true, and are loaded lazily through `__getattr__`.
 DBOS exports are guarded in `julep.execution` by `HAVE_DBOS`.
@@ -357,12 +357,12 @@ frozen `Node` IR used by the raw combinator DSL.
 
 Ground-truth modules:
 
-- [`define.py`](https://github.com/julep-ai/julep-v2/blob/main/julep/define.py): define-by-construction `@flow`.
-- [`typed.py`](https://github.com/julep-ai/julep-v2/blob/main/julep/typed.py): authoring-only `Flow[In, Out]`.
-- [`dag.py`](https://github.com/julep-ai/julep-v2/blob/main/julep/dag.py): effect-fenced DAG compiler.
-- [`ir.py`](https://github.com/julep-ai/julep-v2/blob/main/julep/ir.py): frozen wire-format IR.
-- [`dsl.py`](https://github.com/julep-ai/julep-v2/blob/main/julep/dsl.py): raw `Node` combinators.
-- [`derived.py`](https://github.com/julep-ai/julep-v2/blob/main/julep/derived.py): race-family and reserved leaves.
+- [`define.py`](https://github.com/julep-ai/julep/blob/main/julep/define.py): define-by-construction `@flow`.
+- [`typed.py`](https://github.com/julep-ai/julep/blob/main/julep/typed.py): authoring-only `Flow[In, Out]`.
+- [`dag.py`](https://github.com/julep-ai/julep/blob/main/julep/dag.py): effect-fenced DAG compiler.
+- [`ir.py`](https://github.com/julep-ai/julep/blob/main/julep/ir.py): frozen wire-format IR.
+- [`dsl.py`](https://github.com/julep-ai/julep/blob/main/julep/dsl.py): raw `Node` combinators.
+- [`derived.py`](https://github.com/julep-ai/julep/blob/main/julep/derived.py): race-family and reserved leaves.
 
 Related docs: [Authoring Guide](/docs/guides/authoring-flows), [Concepts](/docs/concepts/model),
 and [Typed Flow](/docs/internals/typed-flow-calculus).
@@ -704,7 +704,7 @@ then open a `SessionHandle`.
 
 This is the architecture view. For usage, CLI commands, and the worked provider
 demo, see [Sessions](/docs/guides/sessions) and
-[`examples/session_demo.py`](https://github.com/julep-ai/julep-v2/blob/main/examples/session_demo.py).
+[`examples/session_demo.py`](https://github.com/julep-ai/julep/blob/main/examples/session_demo.py).
 
 #### Context And Goals
 

@@ -45,7 +45,7 @@ agent = Agent(reasoner="openai:gpt-4o", tools=[search_kb], llm=make_local_reason
 
 The same agent runs on any supported provider by changing the `provider:model`
 string. See
-[`examples/multi_provider_agent.py`](https://github.com/julep-ai/julep-v2/blob/main/examples/multi_provider_agent.py)
+[`examples/multi_provider_agent.py`](https://github.com/julep-ai/julep/blob/main/examples/multi_provider_agent.py)
 for a runnable, key-guarded loop across several providers.
 
 ---

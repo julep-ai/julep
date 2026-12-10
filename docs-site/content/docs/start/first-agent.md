@@ -109,7 +109,7 @@ from julep.execution.llm import make_local_reasoner
 agent = Agent(reasoner="openai:gpt-4o", tools=[search_kb], llm=make_local_reasoner())
 ```
 
-A bare model string (no `provider:` prefix) falls back to the default provider (anthropic). See [`examples/multi_provider_agent.py`](https://github.com/julep-ai/julep-v2/blob/main/examples/multi_provider_agent.py) for a runnable, key-guarded loop across several providers.
+A bare model string (no `provider:` prefix) falls back to the default provider (anthropic). See [`examples/multi_provider_agent.py`](https://github.com/julep-ai/julep/blob/main/examples/multi_provider_agent.py) for a runnable, key-guarded loop across several providers.
 
 ## Dev mode while iterating
 

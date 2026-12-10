@@ -10,8 +10,8 @@ description: "Development setup, CI checks, golden corpus rules, and pull reques
 ## Dev setup
 
 ```bash
-git clone https://github.com/julep-ai/julep-v2
-cd julep-v2
+git clone https://github.com/julep-ai/julep
+cd julep
 python -m pip install -e '.[dev]'
 ```
 

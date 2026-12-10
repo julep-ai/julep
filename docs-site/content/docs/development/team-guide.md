@@ -32,12 +32,12 @@ build a graph; it does not do runtime work.** Runtime work lives in `@tool`,
 ## One-time setup
 
 ```bash
-git clone git@github.com:julep-ai/julep-v2.git
-cd julep-v2
+git clone git@github.com:julep-ai/julep.git
+cd julep
 python -m pip install -e '.[dev]'      # authoring + tests + lint/type tooling
 ```
 
-Python **3.12+** (see [`pyproject.toml`](https://github.com/julep-ai/julep-v2/blob/main/pyproject.toml)). The base install
+Python **3.12+** (see [`pyproject.toml`](https://github.com/julep-ai/julep/blob/main/pyproject.toml)). The base install
 covers everything in the authoring/compile path; durable backends and providers
 are extras — see the [Cheat-sheet](/docs/reference/cheatsheet#install--extras).
 
