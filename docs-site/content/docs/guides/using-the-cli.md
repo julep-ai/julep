@@ -141,16 +141,17 @@ Graph operators compose with any base, e.g. `+tag:support` (upstream of every `s
 
 ## Inner loop — local
 
-```bash
-julep run triage --input '"TICKET-42"'
-```
-```
-└─ seq#12 [ok]
-   └─ seq#9 [ok]
-      ├─ call#0 [ok] $1.0000      ← a @tool call
-      └─ think#3 [ok] cost=unknown ← no provider price was reported
+Copy [`cli_trace_ticket.py`](https://github.com/julep-ai/julep/blob/main/examples/cli_trace_ticket.py)
+into your working directory, then run:
 
-output: {"reply": "..."}
+```bash
+julep run trace_ticket --input '"TICKET-42"'
+```
+
+The trace shows the tool call and ends with:
+
+```text
+output: {"output": "TICKET-42"}
 ```
 
 > `julep run` executes with **offline echo stubs** for tools and reasoners (each

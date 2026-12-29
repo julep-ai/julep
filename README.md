@@ -105,7 +105,7 @@ behavior, and the administration API.
 julep ls                                  # list agents (name · kind · tags)
 julep show triage                         # one agent's kind, source location, tags, calls
 julep graph                               # the cross-agent DAG as Graphviz DOT
-julep run triage --input '"TICKET-42"'    # execute locally, stream the trace tree
+julep run trace_ticket --input '"TICKET-42"' # execute locally, stream the trace tree
 julep lint +triage                        # validate an agent and everything it depends on
 julep test triage                         # run pytest for the selected agents
 julep trace <run-id>                      # render a cached run's trace tree + Langfuse link
@@ -113,6 +113,11 @@ julep doctor                              # preflight: discovery, secret refs, g
 julep deploy triage --env staging         # freeze → publish → record in the deploy ledger
 julep serve api --migrate                 # run the self-hosted FastAPI control plane
 ```
+
+For the offline trace command, copy [`examples/cli_trace_ticket.py`](examples/cli_trace_ticket.py)
+into your working directory. The CLI echoes the tool input so you can inspect
+the trace without credentials. Run the Quickstart as a Python script to see its
+billing reply.
 
 Selectors compose: `tag:support`, `state:modified` (Slim-CI), `+agent`/`agent+`/`@agent` graph traversal, `a,b` intersection, `--exclude`. Full reference: **[docs-site/content/docs/guides/using-the-cli.md](docs-site/content/docs/guides/using-the-cli.md)**.
 

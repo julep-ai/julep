@@ -1,4 +1,7 @@
 # tests/cli/test_run.py
+import shutil
+from pathlib import Path
+
 from julep.cli.config import load_config
 from julep.cli.runner import RunOutcome, run_agent_local
 
@@ -10,6 +13,18 @@ def test_run_triage_locally(sample_module):
     assert outcome.run_id == "run-test-1"
     assert outcome.events, "expected projection events"
     assert outcome.error is None
+
+
+def test_readme_trace_ticket_example(tmp_path: Path) -> None:
+    example = Path(__file__).resolve().parents[2] / "examples" / "cli_trace_ticket.py"
+    shutil.copyfile(example, tmp_path / example.name)
+
+    outcome = run_agent_local(
+        load_config(tmp_path), "trace_ticket", "TICKET-42", run_id="readme-example"
+    )
+
+    assert outcome.error is None
+    assert outcome.value == {"output": "TICKET-42"}
 
 
 def test_run_unresolved_agent_surfaces_error(sample_module):
