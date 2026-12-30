@@ -141,16 +141,17 @@ Graph operators compose with any base, e.g. `+tag:support` (upstream of every `s
 
 ## Inner loop — local
 
-```bash
-julep run triage --input '"TICKET-42"'
-```
-```
-└─ seq#12 [ok]
-   └─ seq#9 [ok]
-      ├─ call#0 [ok] $1.0000      ← a @tool call
-      └─ think#3 [ok] cost=unknown ← no provider price was reported
+Copy [`cli_trace_ticket.py`](https://github.com/julep-ai/julep/blob/main/examples/cli_trace_ticket.py)
+into your working directory, then run:
 
-output: {"reply": "..."}
+```bash
+julep run trace_ticket --input '"TICKET-42"' --run-id ticket-demo
+```
+
+The trace shows the tool call and ends with:
+
+```text
+output: {"output": "TICKET-42"}
 ```
 
 > `julep run` executes with **offline echo stubs** for tools and reasoners (each
@@ -163,7 +164,15 @@ output: {"reply": "..."}
 Julep renders a dollar cost only when the effect reports one. Usage or model
 metadata without a price is `cost=unknown`, never a placeholder estimate.
 
-The tree renders directly from in-memory projection events — fully offline. Runs are cached under `.julep/runs/` so `julep trace <run-id>` can re-render them and `result:fail` can select the failures.
+From the same working directory, reopen the trace without rerunning the flow:
+
+```bash
+julep trace ticket-demo
+```
+
+The `--run-id` flag names the local cache entry `.julep/runs/ticket-demo.json`.
+Without it, this flow uses the ID `julep-trace_ticket-local`. Cached runs also
+allow `result:fail` to select failures.
 
 `julep run prompts/summary.ctx --input '{"episode":"42"}'` is a separate
 zero-code path: it loads the dotctx package, freezes the synthesized flow, runs
