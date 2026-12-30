@@ -105,10 +105,10 @@ behavior, and the administration API.
 julep ls                                  # list agents (name · kind · tags)
 julep show triage                         # one agent's kind, source location, tags, calls
 julep graph                               # the cross-agent DAG as Graphviz DOT
-julep run trace_ticket --input '"TICKET-42"' # execute locally, stream the trace tree
+julep run trace_ticket --input '"TICKET-42"' --run-id ticket-demo
 julep lint +triage                        # validate an agent and everything it depends on
 julep test triage                         # run pytest for the selected agents
-julep trace <run-id>                      # render a cached run's trace tree + Langfuse link
+julep trace ticket-demo                   # reopen the trace from the local run cache
 julep doctor                              # preflight: discovery, secret refs, git, Langfuse, Temporal
 julep deploy triage --env staging         # freeze → publish → record in the deploy ledger
 julep serve api --migrate                 # run the self-hosted FastAPI control plane

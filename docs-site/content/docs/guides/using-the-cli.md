@@ -145,7 +145,7 @@ Copy [`cli_trace_ticket.py`](https://github.com/julep-ai/julep/blob/main/example
 into your working directory, then run:
 
 ```bash
-julep run trace_ticket --input '"TICKET-42"'
+julep run trace_ticket --input '"TICKET-42"' --run-id ticket-demo
 ```
 
 The trace shows the tool call and ends with:
@@ -164,7 +164,15 @@ output: {"output": "TICKET-42"}
 Julep renders a dollar cost only when the effect reports one. Usage or model
 metadata without a price is `cost=unknown`, never a placeholder estimate.
 
-The tree renders directly from in-memory projection events — fully offline. Runs are cached under `.julep/runs/` so `julep trace <run-id>` can re-render them and `result:fail` can select the failures.
+From the same working directory, reopen the trace without rerunning the flow:
+
+```bash
+julep trace ticket-demo
+```
+
+The `--run-id` flag names the local cache entry `.julep/runs/ticket-demo.json`.
+Without it, this flow uses the ID `julep-trace_ticket-local`. Cached runs also
+allow `result:fail` to select failures.
 
 `julep run prompts/summary.ctx --input '{"episode":"42"}'` is a separate
 zero-code path: it loads the dotctx package, freezes the synthesized flow, runs
