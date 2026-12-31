@@ -54,6 +54,9 @@
 
 ### Fixed
 
+- Temporal workflows run again with `temporalio` 1.31 and later. That release
+  replaced `payload_converter_class` with `payload_converter_factory`, so every
+  workflow failed as it started.
 - Embedded retries now honor declared exponential backoff by default; direct
   dry-run callers can pass `sleeper=None` for record-only behavior (FEEDBACK 38).
 - A failing Helm smoke test now reports the smoke-test Job's logs. The

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import dataclasses
 import json
 from pathlib import Path
 from typing import Any
@@ -766,8 +767,17 @@ if HAVE_TEMPORAL:
 
 
 def _workflow_details() -> "WorkflowInstanceDetails":
+    # temporalio 1.31 renamed the converter field and later releases add new ones.
+    names = {field.name for field in dataclasses.fields(WorkflowInstanceDetails)}
+    converter = (
+        "payload_converter_factory"
+        if "payload_converter_factory" in names
+        else "payload_converter_class"
+    )
+    added = {"patch_activation_callback": None} if "patch_activation_callback" in names else {}
     return WorkflowInstanceDetails(
-        payload_converter_class=DefaultPayloadConverter,
+        **{converter: DefaultPayloadConverter},
+        **added,
         failure_converter_class=DefaultFailureConverter,
         interceptor_classes=[],
         defn=None,
