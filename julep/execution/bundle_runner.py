@@ -13,6 +13,7 @@ from typing import Any
 
 from temporalio.bridge.proto.workflow_activation import WorkflowActivation
 from temporalio.bridge.proto.workflow_completion import WorkflowActivationCompletion
+from temporalio.converter import PayloadConverter
 from temporalio.worker import WorkflowInstance, WorkflowRunner
 from temporalio.worker._workflow_instance import WorkflowInstanceDetails
 
@@ -28,6 +29,13 @@ def _flow_bundle_entries(value: Any) -> list[tuple[str, str]]:
     if isinstance(value, dict):
         return bundle_ref_entries(value.get("bundle"))
     return bundle_ref_entries(getattr(value, "bundle", None))
+
+
+def _new_payload_converter(det: Any) -> PayloadConverter:
+    # temporalio 1.31 replaced payload_converter_class with payload_converter_factory.
+    if hasattr(det, "payload_converter_factory"):
+        return det.payload_converter_factory()
+    return det.payload_converter_class()
 
 
 class BundleResolvingWorkflowRunner(WorkflowRunner):
@@ -74,7 +82,7 @@ class _BundleResolvingInstance(WorkflowInstance):
         self.inner = inner
         self.store = store
         self.registry = registry
-        self._payload_converter = det.payload_converter_class()
+        self._payload_converter = _new_payload_converter(det)
 
     def activate(self, act: WorkflowActivation) -> WorkflowActivationCompletion:
         self._resolve_activation_bundles(act)
