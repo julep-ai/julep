@@ -16,7 +16,13 @@ from julep.execution.cma import (
     _reject_round_note_on_cma,
     drive_cma_agent_loop,
 )
-from julep.execution.llm import complete_reasoner
+from julep.execution.effects import (
+    InvokeReasonerInput,
+    WorkerContext,
+    configure,
+    invokeReasoner,
+)
+from julep.execution.llm import complete_reasoner, make_llm_caller
 from julep.ir import Node
 from julep.prompt import register_renderer
 from julep.registry import DEFAULT_REGISTRY, PureEntry, RendererEntry
@@ -227,6 +233,37 @@ def test_complete_reasoner_does_not_inject_business_note_field() -> None:
         {"role": "system", "content": "system prompt"},
         {"role": "user", "content": json.dumps(value)},
     ]
+
+
+@pytest.mark.parametrize("with_transcript", [False, True])
+def test_worker_sends_round_note_once(with_transcript: bool) -> None:
+    note = "[REMAINING ROUNDS: 3]"
+    captured: dict[str, Any] = {}
+    reasoner = Reasoner(name="tests.round_note.worker", model="openai:gpt-test", system="Go.")
+    DEFAULT_REGISTRY.reasoners[reasoner.name] = reasoner
+    transcript = {
+        "transcript": [{"role": "user", "content": "question"}],
+        "ctx": {"scope": "whole_session", "maxTokens": 1000},
+    }
+
+    configure(WorkerContext(llm=make_llm_caller(acompletion=_capture_completion(captured))))
+    try:
+        asyncio.run(
+            invokeReasoner(
+                InvokeReasonerInput(
+                    reasoner=reasoner.name,
+                    value={"input": "question", "trace": [], ROUND_NOTE_KEY: note},
+                    cid="session-round-0",
+                    **(transcript if with_transcript else {}),
+                )
+            )
+        )
+    finally:
+        configure(WorkerContext())
+
+    notes = [m for m in captured["messages"] if note in str(m["content"])]
+    assert notes == [{"role": "system", "content": note}]
+    assert ROUND_NOTE_KEY not in str(captured["messages"])
 
 
 def test_round_note_none_return_omits_note_key() -> None:
