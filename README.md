@@ -224,6 +224,7 @@ The base install is authoring + compile only (PyYAML). Optional extras add runti
 | `providers` | `julep[providers]` | multi-provider `LlmCaller` via any-llm (pair with provider extras) |
 | `otel` | `julep[otel]` | OpenTelemetry span export of the projection |
 | `langfuse` | `julep[langfuse]` | Langfuse OTLP/HTTP export of the projection |
+| `phoenix` | `julep[phoenix]` | Arize Phoenix OTLP/HTTP export of the projection |
 | `store` | `julep[store]` | artifact distribution stores + bundle signing primitives |
 | `wasm` | `julep[wasm]` | sandboxed wasm execution of bundle-sourced pures (wasmtime host) |
 

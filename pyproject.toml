@@ -78,6 +78,12 @@ langfuse = [
     "opentelemetry-sdk>=1.20",
     "opentelemetry-exporter-otlp-proto-http>=1.20",
 ]
+# Arize Phoenix OTLP/HTTP export of the projection.
+phoenix = [
+    "opentelemetry-api>=1.20",
+    "opentelemetry-sdk>=1.20",
+    "opentelemetry-exporter-otlp-proto-http>=1.20",
+]
 # Artifact distribution stores and bundle signing primitives (ed25519 lands in P2.3).
 store = ["boto3>=1.34", "cryptography>=42"]
 # Sandboxed wasm execution of bundle-sourced pures (wasmtime host; componentize-py is build-only/dev).

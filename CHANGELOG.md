@@ -4,6 +4,9 @@
 
 ### Added
 
+- `julep.execution.phoenix` exports a run to Arize Phoenix with OpenInference
+  attributes: readable step names, span kinds, models, tokens, cost, and errors.
+  Install it with `julep[phoenix]`.
 - Embedded runs can expose a frozen `EmbeddedRun` envelope through
   `arun_detailed` / `run_detailed`, stream projection events to a synchronous
   sink, and retain caller-owned projections across failures (FEEDBACK 38).
