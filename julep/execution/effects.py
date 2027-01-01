@@ -1159,6 +1159,10 @@ async def invokeReasoner(inp: InvokeReasonerInput) -> Any:
             registry,
             opening_user_text=rendered_user_for(reasoner, render_value),
         )
+    else:
+        # A transcript already carries the round note and feedback. Without one,
+        # the caller needs the reserved keys to add them to the prompt.
+        model_value = inp.value
     tier = QoSTier.STANDARD
     if inp.qos is not None:
         try:

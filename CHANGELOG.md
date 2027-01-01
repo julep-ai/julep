@@ -54,6 +54,8 @@
 
 ### Fixed
 
+- Round notes reach the model again when a durable agent runs without a
+  transcript scope, which is the default. They were computed and then dropped.
 - Embedded retries now honor declared exponential backoff by default; direct
   dry-run callers can pass `sleeper=None` for record-only behavior (FEEDBACK 38).
 - A failing Helm smoke test now reports the smoke-test Job's logs. The
