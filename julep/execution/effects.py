@@ -39,6 +39,7 @@ from ..trajectory import (
     TrajectoryValue,
     _REDACTION_DROP,
     _best_effort,
+    reasoner_step_attrs,
     redact_for_capture,
     redact_secret_shaped,
 )
@@ -735,6 +736,7 @@ async def _capture_effect(
     causes: tuple[str, ...],
     input_value: Any,
     output_value: Any,
+    attrs: Optional[dict[str, Any]] = None,
     secrets: Optional[Mapping[str, str]] = None,
 ) -> None:
     """Best-effort trajectory capture for one effect activation.
@@ -807,6 +809,7 @@ async def _capture_effect(
         status="did",
         input_ref=input_ref,
         output_ref=output_ref,
+        attrs=attrs or {},
     )
     _best_effort(lambda: sink.append_steps([step]))
 
@@ -1204,6 +1207,7 @@ async def invokeReasoner(inp: InvokeReasonerInput) -> Any:
         causes=inp.causes,
         input_value=inp.value,
         output_value=result,
+        attrs=reasoner_step_attrs(inp.reasoner, transcript=transcript is not None),
         secrets=inp.secrets,
     )
     return result

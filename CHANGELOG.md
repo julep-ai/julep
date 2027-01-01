@@ -4,6 +4,9 @@
 
 ### Added
 
+- `julep.execution.chat_export.chat_examples` turns recorded model calls into
+  chat-format training examples for Hugging Face TRL and `datasets`. Captured
+  reasoner steps now record the reasoner's name, which the export needs.
 - Embedded runs can expose a frozen `EmbeddedRun` envelope through
   `arun_detailed` / `run_detailed`, stream projection events to a synchronous
   sink, and retain caller-owned projections across failures (FEEDBACK 38).
