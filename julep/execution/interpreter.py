@@ -59,6 +59,7 @@ from ..projection import ProjectionEmitter
 from .llm_result import LlmResult
 from ..registry import DEFAULT_REGISTRY, Registry
 from ..shapes import surface_shape
+from ..trajectory import reasoner_step_attrs
 from ..validate import reads_whole_session
 
 if TYPE_CHECKING:
@@ -928,6 +929,7 @@ class InMemoryEnv:
         kind: str,
         input_value: Any,
         output_value: Any,
+        attrs: Optional[dict[str, Any]] = None,
     ) -> None:
         recorder = self._trajectory_recorder
         run_id = self._trajectory_run_id
@@ -944,6 +946,7 @@ class InMemoryEnv:
             kind=kind,
             input_value=input_value,
             output_value=output_value,
+            attrs=attrs,
         )
 
     def _next_trajectory_cid(self, node_id: str) -> str:
@@ -1021,6 +1024,7 @@ class InMemoryEnv:
             kind="reasoner",
             input_value=value,
             output_value=result,
+            attrs=reasoner_step_attrs(reasoner),
         )
         return result
 
@@ -1097,6 +1101,7 @@ class InMemoryEnv:
                 kind="reasoner",
                 input_value=payload,
                 output_value=result,
+                attrs=reasoner_step_attrs(controller),
             )
             return result
 

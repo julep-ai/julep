@@ -362,6 +362,18 @@ def _is_controller_value(value: Any) -> bool:
     return isinstance(value, Mapping) and "input" in value and "trace" in value
 
 
+def _template_value(value: Any, *, has_transcript: bool) -> Any:
+    """The value authored templates see: the input without reserved loop keys."""
+    if has_transcript and _is_controller_value(value):
+        return value["input"]
+    if isinstance(value, Mapping):
+        reserved = {ROUND_NOTE_KEY}
+        if _is_controller_value(value):
+            reserved.add(FEEDBACK_KEY)
+        return {key: item for key, item in value.items() if key not in reserved}
+    return value
+
+
 def _render_raw_opening_ask(
     transcript: list[dict[str, Any]],
     *,
@@ -618,15 +630,7 @@ async def complete_reasoner(
 
     # Render named system/user templates here so both seams (activity + facade)
     # see the same strings; already-rendered reasoners pass through unchanged.
-    if transcript is not None and _is_controller_value(value):
-        render_value = value["input"]
-    elif isinstance(value, Mapping):
-        reserved = {ROUND_NOTE_KEY}
-        if _is_controller_value(value):
-            reserved.add(FEEDBACK_KEY)
-        render_value = {key: item for key, item in value.items() if key not in reserved}
-    else:
-        render_value = value
+    render_value = _template_value(value, has_transcript=transcript is not None)
     reasoner = rendered_reasoner_for(reasoner, render_value, registry=registry)
     user_text = rendered_user_for(reasoner, render_value, registry=registry)
     if transcript is not None and _is_controller_value(value):

@@ -233,6 +233,33 @@ Provider cost remains intentionally unknown when the caller reports none. Token
 usage and admission weights are not USD prices: `cost_by_shape()` does not invent
 money, and `llm.cost.status` remains `unknown` where applicable.
 
+### Turn recorded runs into training data
+
+With a trajectory sink and blob store on the `WorkerContext`, recorded model calls can
+be exported as chat examples for Hugging Face TRL:
+
+```python
+from datasets import Dataset
+
+from julep.execution.chat_export import chat_examples
+
+lines = await store.export_trajectory_jsonl_hydrated(run_id, blob_store)
+examples = chat_examples(lines, flow=deployment.flow)
+Dataset.from_list(examples, on_mixed_types="use_json").to_json("train.jsonl")
+```
+
+`on_mixed_types` needs `datasets` 4.7 or later. There is one example per model call:
+the prompt, the tools offered, and the reply. Things to know:
+
+- Prompts are rebuilt from the flow and its registered reasoners, so export with the
+  same code that ran. JSON in a prompt may have its keys in a different order.
+- Calls that sent earlier turns (`whole_session` or `summary` scope) or used skills
+  are skipped with a warning.
+- The default redaction only covers secret-looking keys, not personal data. Review
+  the examples before sharing them or uploading them to the Hub.
+- Replies are exported as they were, good or bad. Filter on `run_id`, `step_id` or
+  `reasoner` to keep the ones worth training on.
+
 ## Durability: who owns the workflow
 
 Both shapes below give you durable execution on DBOS. They differ in who owns the

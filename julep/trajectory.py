@@ -389,6 +389,18 @@ class TrajectoryValue:
         )
 
 
+def reasoner_step_attrs(reasoner: str, *, transcript: bool = False) -> dict[str, Any]:
+    """Attributes that let a captured model call be traced back to its prompt.
+
+    ``transcript`` marks a call that also sent earlier turns, which the captured
+    input does not include.
+    """
+    attrs: dict[str, Any] = {"reasoner": reasoner}
+    if transcript:
+        attrs["transcript"] = True
+    return attrs
+
+
 class TrajectorySink(Protocol):
     def start_run(self, run: TrajectoryRun) -> None: ...
     def append_steps(self, steps: list[TrajectoryStep]) -> None: ...
@@ -857,6 +869,7 @@ class TrajectoryRecorder:
         input_value: Any,
         output_value: Any,
         causes: tuple[str, ...] = (),
+        attrs: Optional[dict[str, Any]] = None,
     ) -> TrajectoryStep:
         input_ref = await self._put(root_run_id, input_value)
         output_ref = await self._put(root_run_id, output_value)
@@ -872,6 +885,7 @@ class TrajectoryRecorder:
             status="did",
             input_ref=input_ref,
             output_ref=output_ref,
+            attrs=attrs or {},
         )
         _best_effort(lambda: self.sink.append_steps([step]))
         values: list[TrajectoryValue] = []
